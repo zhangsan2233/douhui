@@ -1,0 +1,135 @@
+/* Alignment status and colour review */
+.ocrSetup{background:#f6f5ff;padding:10px 12px;border-radius:10px;margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13px}
+.ocrSetup label,.rvTop label{display:inline-flex;align-items:center;gap:5px;color:#4834ae;font-weight:600;cursor:pointer;white-space:nowrap}
+.ocrSetup input,.rvTop input,#ocrProgress{accent-color:var(--purple);margin:0}
+#ocrProgress{width:100%;height:14px}
+#ocrTip{color:#665f81;font-size:12px}
+#ocrStats{font-variant-numeric:tabular-nums}
+#ocrEvidence{font-size:12px;background:var(--soft);border-radius:8px;padding:8px 10px;color:#575970;overflow-wrap:anywhere}
+#ocrEvidence.conflict{color:#95470a;background:#fff5e6}
+#ocrActions{margin-top:6px}
+#reviewPane #ocrActions button{flex:1;font-size:12px;padding:0 5px;height:30px}
+#reviewPane #ocrNext{font-size:12px}
+.chartRestore{margin:0 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:9px;background:#f4f2ff;font-size:12px}
+#chartTransfer{flex:1 1 130px;color:#524497}
+#chartTransfer.risk{color:#aa4607}
+#modal:has(#reviewPane){--rv-map:clamp(250px,calc(92dvh - 338px),430px);padding:15px 22px 0;max-width:min(96vw,992px);max-height:94dvh;scrollbar-width:thin}
+#reviewPane{font-size:13px;line-height:1.5}
+#reviewPane button{font-size:13px;padding:0 10px}
+#reviewPane button.text{padding:0}
+#reviewPane button.plain{padding:0 6px;height:30px;min-width:30px}
+.rvTop,.rvTools,.rvLine,.rvPaper,.rvCurrent,.rvIndex,.rvBrowse,.rvLegend,.rvFind{display:flex;align-items:center;gap:7px}
+.rvTop{color:#67697c;font-size:12px;margin-bottom:11px;flex-wrap:wrap}
+#reviewSave{margin-left:auto;color:#247567}
+.rvGrid{display:grid;grid-template-columns:178px minmax(0,1fr) 204px;gap:18px;align-items:stretch}
+.rvList,.rvSide,.rvMain{min-width:0}
+.rvList{display:flex;flex-direction:column;gap:6px}
+.rvFind{flex-wrap:wrap;gap:9px}
+#reviewSearch{width:100%;height:34px;padding:0 10px;border:1px solid var(--line);background:var(--soft);border-radius:8px}
+.rvFind label{display:inline-flex;align-items:center;cursor:pointer;gap:4px;font-size:12px;color:#565969;padding-left:3px}
+.rvFind input{accent-color:var(--purple)}
+#reviewColors{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;flex:auto;height:0;display:flex;gap:2px;flex-direction:column;padding:2px}
+#reviewColors button{height:36px;gap:7px;border-color:transparent;flex-shrink:0;padding:0 7px;text-align:left}
+#reviewColors button[aria-pressed=true]{background:var(--lilac);color:#533dd0;border-color:#dfdafe}
+#reviewColors[inert]{opacity:.58}
+#reviewColors button span{margin-left:auto;font-variant-numeric:tabular-nums}
+#reviewColors button strong{font-size:12px}
+#reviewColors em{font-style:normal;font-variant-numeric:tabular-nums;font-size:11px}
+.rvOff{color:#ad4909}
+.rvOK{color:#007457}
+.rvDot,#reviewChip{width:18px;height:18px;border-radius:5px;flex:none;box-shadow:inset 0 0 0 1px #20204024}
+.rvWarn{border-radius:50%;background:#ed8504;width:6px;height:6px;flex-shrink:0}
+.rvMain{display:flex;flex-direction:column;gap:8px}
+.rvTools{gap:1px}
+#reviewFit{font-size:12px;min-width:51px;font-variant-numeric:tabular-nums}
+#reviewStage{border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;height:var(--rv-map);flex:1 0 var(--rv-map);grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#chartMap{max-height:100%;width:auto;height:auto;touch-action:pan-y;user-select:none;background:white}
+#chartMap.rvPanning{touch-action:none}
+#reviewPane .rvBrowse>button{font-size:23px;font-weight:400;height:38px;width:30px;padding:0}
+#reviewStrip{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden;font-size:12px;color:#686a7c}
+#reviewPane #reviewStrip button{height:37px;width:37px;flex-shrink:0;border-radius:7px;position:relative;padding:2px}
+#reviewStrip canvas{width:100%;height:100%;border-radius:4px;image-rendering:pixelated}
+#reviewStrip .rvEdited{border-color:#129479}
+#reviewStrip .rvDoubt{border-color:#ed8504}
+#reviewStrip .active{border:2px solid var(--purple)}
+#reviewStrip .rvSelected:after{content:'✓';position:absolute;bottom:0;right:0;line-height:16px;width:16px;border-radius:50%;background:var(--purple);color:#fff}
+.rvIndex{font-size:12px;justify-content:space-between;color:#626475}
+.rvSide{display:flex;flex-direction:column;gap:10px;padding-left:16px;border-left:1px solid var(--line)}
+#reviewTarget{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;background:#f5f4fd;border-radius:10px;padding:9px 12px;font-size:12px}
+#reviewTarget label{font-weight:600}
+#chartTarget{width:65px;height:31px;min-width:0}
+#chartDiff{grid-column:1/-1;font-weight:500}
+.rvCurrent{gap:11px}
+.rvCurrent strong{font-size:13px}
+#chartZoom{width:70px;flex:none;margin:0;background:#fafafa;border-radius:6px}
+#chartWhy{display:block;margin:3px 0}
+.rvChoice{position:relative}
+#reviewChip{position:absolute;left:10px;top:16px;pointer-events:none}
+#chartCode,#reviewTo{margin:6px 0 0;appearance:auto}
+#chartCode{padding-left:37px}
+.rvIssues,.rvLegend{border-top:1px solid var(--line);padding-top:13px}
+.rvIssues .rvLine{margin-top:7px}
+.rvIssues button{flex:1}
+#chartCount{font-weight:600}
+.rvLegend{flex-wrap:wrap;gap:5px;font-size:11px;color:#65657a;margin-top:auto}
+.rvLegend i{border-radius:2px;border:2px solid #ed8504;width:10px;height:10px}
+.rvLegend i:nth-child(2){border-color:#5539ef}
+.rvLegend i:last-child{border-color:#129479}
+#reviewHint{color:#66697c}
+#reviewPreview{font-size:12px;color:#5643c6;margin:6px 0}
+#reviewReplace{width:100%}
+.rvPaper{padding:13px 0 10px;flex-wrap:wrap;gap:9px;font-size:12px}
+.rvPaper #chartNote{margin:0}
+#reviewPane .rvPaper button{font-size:12px;height:30px}
+#modal:has(#reviewPane) .actions{position:sticky;bottom:0;margin-top:0;align-items:center;border-top:1px solid var(--line);padding:13px 0;background:white;z-index:2}
+#chartTotal{margin-right:auto;font-size:13px}
+#chartBack{margin-right:6px}
+@media(max-width:850px){
+  .rvGrid{grid-template-columns:149px minmax(0,1fr) 186px;gap:12px}
+  .rvSide{padding-left:10px}
+  #reviewColors button{gap:5px;padding:0 4px}
+  #modal:has(#reviewPane){padding:12px 15px 0}
+}
+@media(max-width:720px){
+  #modal:has(#reviewPane){--rv-map:clamp(195px,32dvh,335px);padding:10px 13px 0;max-height:97dvh}
+  .rvTop{gap:2px;margin-bottom:7px}
+  .rvTop{gap:3px 7px}
+  #ocrStats{width:100%;font-size:12px;order:1}
+  #ocrEvidence{grid-column:1/-1}
+  #ocrNext{order:2}
+  .rvTop label{margin-right:auto}
+  #reviewSave{margin-left:0;margin-right:auto}
+  .rvGrid{display:flex;flex-direction:column;gap:10px}
+  .rvList{gap:5px}
+  #reviewColors{height:auto;flex-direction:row;gap:5px;overflow-x:auto;scrollbar-width:none}
+  #reviewColors button{border-color:var(--line);padding:0 8px}
+  #reviewColors button span{margin-left:0}
+  .rvFind{flex-wrap:nowrap}
+  .rvFind label{flex:none}
+  #reviewSearch{width:0;flex:1}
+  .rvMain{gap:5px}
+  .rvSide{padding:0;border:none;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}
+  .rvCurrent{gap:6px}
+  .rvCurrent strong,#reviewPane .rvSide button,#reviewPane .rvSide label,#chartWhy{font-size:12px}
+  #chartZoom{width:36%;max-width:65px}
+  .rvLegend{display:none}
+  #reviewHint{display:none}
+  #reviewTarget,.rvIssues,#reviewBatch{grid-column:1/-1}
+  #reviewTarget{grid-template-columns:auto 60px 1fr;gap:6px;padding:6px 8px}
+  #chartDiff{grid-column:auto;text-align:right}
+  #chartTarget{width:100%}
+  #chartCode{height:34px}
+  .rvIssues{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-top:7px}
+  .rvIssues .rvLine{margin:0}
+  #reviewPane .rvIssues button{padding:0 7px}
+  .rvPaper{gap:5px}
+  #modal:has(#reviewPane) .actions{padding:8px 0;gap:6px;flex-wrap:wrap;font-size:12px}
+  #modal:has(#reviewPane) .actions button{padding:0 8px}
+  #chartTotal{font-size:12px;white-space:nowrap}
+  #chartBack{margin-right:auto}
+  #modal:has(#reviewPane) .actions #chartBack{padding:0}
+}
+@media(max-width:390px){
+  #chartTotal{width:calc(100% - 70px);text-align:right}
+  #modal:has(#reviewPane) .actions #confirm,#modal:has(#reviewPane) .actions #cancel{flex:1}
+}

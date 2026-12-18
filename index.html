@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="application-name" content="豆绘 2.4">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>豆绘 · 拼豆设计工作台</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="stock.css">
+<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="legend.css">
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="batch.css">
+<link rel="stylesheet" href="sheets.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><g stroke="#6856ea" stroke-width="5"><circle cx="8" cy="9" r="4.5"/><circle cx="8" cy="24" r="4.5"/><circle cx="23" cy="24" r="4.5"/></g><path d="M23 0c1.4 5 3 6.5 8 8-5 1.5-6.6 3-8 8-1.5-5-3-6.5-8-8 5-1.5 6.5-3 8-8" fill="#8976ff"/></svg>豆绘</div>
+  <i class="divider"></i>
+  <button id="library" class="plain" title="图纸库 · 最近使用"><i data-icon="folder"></i><span>图纸库</span></button>
+  <button id="fileMenu" class="plain" title="作品菜单"><strong id="docName"></strong><i data-icon="down"></i></button>
+  <span id="saved"><i data-icon="cloud"></i><span>已保存到本地</span></span>
+  <div class="flex"></div>
+  <button id="undo" class="plain" title="撤销 (Ctrl+Z)" data-icon="undo"></button>
+  <button id="redo" class="plain" title="重做 (Ctrl+Shift+Z)" data-icon="redo"></button>
+  <i class="divider"></i>
+  <button id="upload"><i data-icon="upload"></i><span>导入图片</span></button>
+  <button id="guide"><i data-icon="phone"></i><span>拼豆助手</span></button>
+  <button id="export" class="primary"><i data-icon="download"></i>导出<i data-icon="down"></i></button>
+</header>
+<main>
+  <section id="work">
+    <div id="stage">
+      <canvas id="board" aria-label="拼豆画布"></canvas>
+      <div id="views" class="float">
+        <button data-view="edit" class="active"><i data-icon="tiles"></i>图纸编辑</button>
+        <button data-view="beads"><i data-icon="bead"></i>成品预览</button>
+        <button data-view="source"><i data-icon="image"></i>原图</button>
+      </div>
+      <div id="tools" class="float"></div>
+      <div id="zoom" class="float">
+        <button id="minus" title="缩小" data-icon="minus"></button>
+        <button id="percent" title="重置缩放">100%</button>
+        <button id="plus" title="放大" data-icon="plus"></button>
+        <i class="divider"></i>
+        <button id="fit" title="适应画布 (0)" data-icon="fit"></button>
+      </div>
+      <div id="layers" class="float">
+        <button id="grid" title="网格 (G)" class="active"><i data-icon="grid"></i>网格</button>
+        <i class="divider"></i>
+        <button id="labels" title="显示色号"><i data-icon="hash"></i>色号</button>
+      </div>
+      <div id="selection" class="float" hidden><span></span><button id="recolor">选区换色</button><button id="clearArea">清空</button><button id="deselect" title="取消选择" data-icon="close"></button></div>
+      <div id="drop" hidden>松开以导入图片或工程</div>
+    </div>
+    <div id="paletteBar">
+      <div class="row"><strong>已用颜色</strong><small id="nColors"></small><button id="stockHint" hidden></button><div class="flex"></div><div id="stats"></div></div>
+      <div id="strip"><button id="moreColors" data-icon="plus" title="选择更多颜色"></button></div>
+    </div>
+  </section>
+  <aside>
+    <div class="tabs">
+      <button class="active" id="settingsTab"><i data-icon="sliders"></i>图纸设置</button>
+      <button id="colorsTab"><i data-icon="palette"></i>颜色管理</button>
+    </div>
+    <div id="settings" class="scroll">
+      <div class="part">
+        <div id="sourceCard"><img id="thumb" alt="原始图片"><div class="flex"><strong id="picName"></strong><small id="picSize"></small></div><button class="plain" id="crop" title="裁剪原图" data-icon="crop"></button><button class="plain" id="replacePic" title="更换图片" data-icon="replace"></button></div>
+        <div class="row title">生成模式<div class="flex"></div><button class="text" id="alignChart">已有图纸 · 自动对格</button></div>
+        <div id="mode">
+          <button data-mode="auto"><i data-icon="sparkle"></i>自动</button><button data-mode="photo"><i data-icon="mountain"></i>照片</button><button data-mode="art"><i data-icon="brush"></i>插画</button><button data-mode="pixel"><i data-icon="pixel"></i>像素</button>
+          <button data-mode="grid"><i data-icon="table"></i>图纸</button>
+        </div>
+        <small id="gridTip" hidden>点「自动对格」识别格内文字色号，结合底色复核用量。<span id="blankInfo"></span></small>
+      </div>
+      <div class="part">
+        <div class="row"><strong>图纸尺寸</strong><div class="flex"></div><span class="muted" id="dimensions"></span></div>
+        <div id="size">
+          <label>宽<input id="cols" type="number" min="1" max="200">格</label>
+          <button id="lock" class="plain active" title="锁定宽高比" data-icon="link"></button>
+          <label>高<input id="rows" type="number" min="1" max="200">格</label>
+        </div>
+        <div class="row title"><label for="brand">拼豆色卡</label><div class="flex"></div><button class="text" id="custom">导入色卡</button></div>
+        <div class="select"><span id="spectrum"></span><select id="brand"></select><i data-icon="down"></i></div>
+        <div class="row title"><label for="limit">颜色上限</label><div class="flex"></div><input id="limitNum" min="1" type="number" aria-label="颜色上限数值"></div>
+        <input id="limit" type="range" min="1">
+        <div class="row muted"><span>1 色</span><div class="flex"></div><span id="maxColors"></span></div>
+      </div>
+      <div class="part">
+        <div class="row"><strong>智能处理</strong></div>
+        <label class="toggle">去除背景<input type="checkbox" id="removeBg"></label>
+        <label class="toggle">清理杂色<input type="checkbox" id="cleanup"></label>
+        <details id="fine"><summary>图像微调<i data-icon="down"></i></summary>
+          <div class="row"><label for="brightness">亮度</label><output></output></div><input type="range" id="brightness" min="-50" max="50">
+          <div class="row"><label for="contrast">对比度</label><output></output></div><input type="range" id="contrast" min="-50" max="50">
+        </details>
+      </div>
+    </div>
+    <div id="generateBar"><button id="reset" title="重置生成参数" data-icon="reset"></button><button id="generate" class="primary"><i data-icon="sparkle"></i><span>重新生成</span></button></div>
+    <div id="manager" hidden class="scroll"></div>
+  </aside>
+</main>
+<div id="mobileTabs"><button id="toWork">画布</button><button id="toSettings">设置</button><button id="toManager">颜色</button><button id="toGuide">拼豆助手</button></div>
+<div id="menu" class="float" hidden></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="modal"></dialog>
+<input hidden type="file" accept="image/*" id="openImage">
+<input hidden type="file" accept=".json,.douhui" id="openProject">
+<input hidden type="file" accept="image/*,.json,.douhui" id="openLibraryFile">
+<input hidden type="file" accept=".json,.csv,.txt" id="openPalette">
+<script src="palette.js"></script>
+<script src="demo.js"></script>
+<script src="quantize.js"></script>
+<script src="detect.js"></script>
+<script src="guide.js"></script>
+<script src="export.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+<script src="board.js"></script>
+<script src="reviewmap.js"></script>
+<script src="ocr.js"></script>
+<script src="squares.js"></script>
+<script src="bars.js"></script>
+<script src="legend.js"></script>
+<script src="reconcile.js"></script>
+<script src="quantity.js"></script>
+<script src="review.js"></script>
+<script src="chart.js"></script>
+<script src="inventory.js"></script>
+<script src="stock.js"></script>
+<script src="shelf.js"></script>
+<script src="batch.js"></script>
+<script src="layout.js"></script>
+<script src="paper.js"></script>
+<script src="sheets.js"></script>
+<script src="library.js"></script>
+<script src="actions.js"></script>
+</body>
+</html>

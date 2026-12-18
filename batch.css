@@ -1,0 +1,144 @@
+/* The library keeps a single selection across tabs and search results. */
+#libBatch,#batchCopy{color:#5646c6;border:1px solid #ddd7ff;background:#f5f3ff;font-size:13px;padding:0 12px}
+#libBatch:hover,#batchCopy:hover,#libBatch[aria-pressed=true]{background:#eae6ff}
+#libBatch:empty{visibility:hidden}
+.libResults,#batchBar,.batchTitle,.batchToolbar,#batchActions,.batchStepper{display:flex;align-items:center;gap:9px}
+.libResults{justify-content:space-between}
+.libResults #libraryCount{min-width:0;overflow-wrap:anywhere}
+#batchBar{padding-top:14px;border-top:1px solid var(--line);margin-top:14px;gap:14px}
+#batchGo{margin-left:auto}
+.picking .libTools label{max-width:none}
+.picking .libCard{isolation:isolate}
+.picking .libCard.picked{border-color:#795fef;background:#f8f7ff}
+.picking .libCard.picked .libCover{background-color:#f1efff}
+.libPick{position:absolute;inset:0;background:transparent;height:100%;width:100%;border:0;padding:0;border-radius:inherit}
+.libPick:hover{background:#6449df06}
+.libPick:focus-visible{outline-offset:-3px}
+.libPick i{position:absolute;right:10px;top:10px;width:26px;height:26px;color:transparent;border:1px solid #cdcfe0;background:#fff;border-radius:8px}
+.picked .libPick{box-shadow:inset 0 0 0 1px #795fef}
+.picked .libPick i{background:var(--purple);border-color:var(--purple);color:white}
+.picking .libCard:has(.libPick:disabled){opacity:.55}
+.picking .libPick:disabled i{display:none}
+.picking .libTitle strong{font-size:14px}
+#modal:has(#batchPane){width:min(96vw,936px);max-width:96vw;max-height:94dvh;padding:20px 24px;scrollbar-width:thin}
+#modal:has(#batchPane) h3{font-size:20px}
+#batchPane{--faint:#656981;--peach:#ac491c;--muted:#f6f6fa;font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.batchStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+.batchStats>div{padding:13px 18px;color:var(--faint);border-radius:13px;background:var(--muted)}
+.batchStats>div:first-child{background:#f2f0ff}
+.batchStats>div:has(.batchNeed){background:#fff3eb}
+.batchStats>div:has(.batchReady){background:#ecf9f5}
+.batchStats b{display:block;font-size:21px;line-height:1.4;color:var(--ink);margin:3px 0}
+#batchTotal{color:#5344c4}
+#batchPane small{color:var(--faint);font-size:12px}
+#batchPane .batchNeed,#batchPane .batchBad{color:var(--peach)}
+#batchPane .batchReady{color:#1e7a5c}
+.batchBody{display:grid;grid-template-columns:minmax(242px,31fr) minmax(0,62fr);gap:20px}
+.batchSources,.batchDetails{min-width:0;display:flex;flex-direction:column}
+.batchSources{border-right:1px solid var(--line);padding-right:20px}
+.batchTitle,.batchToolbar{height:36px;justify-content:space-between;margin-bottom:12px}
+.batchTitle strong{font-size:15px}
+#batchFold{display:none;margin-right:auto}
+#batchText{height:104px;width:100%;resize:vertical;font:inherit;border-radius:9px;border:1px solid #dbdce7;padding:8px 10px;margin-top:10px}
+.batchTitle label{cursor:pointer;display:flex;align-items:center;gap:6px}
+#batchRemaining{width:16px;height:16px;accent-color:var(--purple);margin:0}
+#batchDrawings,#batchList{height:clamp(184px,calc(94dvh - 402px),424px);overflow:auto;scrollbar-width:thin;scroll-padding-top:34px}
+#batchDrawings{display:flex;flex-direction:column;gap:10px}
+.batchDrawing{display:flex;align-items:center;padding:10px;gap:10px;border-radius:11px;border:1px solid var(--line)}
+.batchDrawing img{width:23%;max-width:60px;height:64px;object-fit:contain;background:#f7f7fb;image-rendering:pixelated;border-radius:5px}
+.batchDrawingBody{flex:1;min-width:0}
+.batchDrawingBody strong,.batchDrawingBody small{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.batchDrawingBody>div{display:flex;align-items:center;gap:5px;justify-content:space-between;margin-top:6px}
+.batchDrawingBody output{text-align:right;font-size:12px;color:#5748bd}
+.batchStepper{gap:0;border-radius:7px;border:1px solid #dbdce7;flex:none}
+#batchPane .batchStepper input{margin:0;padding:0;width:34px;height:29px;border-width:0 1px;border-radius:0;text-align:center}
+#batchPane .batchStepper input[aria-invalid=true]{border-color:#c76342;background:#ffefe8}
+.batchStepper button{width:27px;height:29px;padding:0;border:none;background:#f9f9fd;color:var(--purple)}
+.batchStepper button:hover{background:#eeeaff}
+#batchBasis,#batchHint{margin-top:9px;line-height:1.6;color:var(--faint);font-size:12px}
+#batchPane #batchScope,#batchSearch{margin:0;padding:0 12px;height:36px;border:1px solid #dddfea;font:inherit;background:white;color:var(--ink);border-radius:8px;min-width:0}
+#batchPane #batchScope{appearance:auto;width:146px}
+#batchSearch{flex:1}
+#batchList{border:1px solid var(--line);border-radius:11px}
+.batchRow{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr)) 16px;gap:10px;align-items:center;padding:7px 13px;min-height:48px;text-align:right;border:0;margin:0;font-weight:500}
+.batchRow>span:first-child{display:flex;gap:9px;align-items:center;text-align:left;min-width:0}
+.batchRow>span:first-child>span{min-width:0}
+.batchRow i{width:23px;height:23px;flex:none;border:1px solid #17173315;border-radius:7px}
+.batchRow small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.batchRow svg{color:var(--faint)}
+.batchHead{min-height:33px;color:var(--faint);background:var(--muted);position:sticky;top:0;z-index:1;font-size:12px}
+.batchUnknown{color:var(--faint);font-size:12px}
+.batchColor{border-bottom:1px solid #ededf2}
+.batchColor[open] summary{background:#f8f7ff}
+.batchColor[open] summary svg{transform:rotate(180deg)}
+.batchParts{background:#f8f7ff;padding:0 39px 9px 45px;font-size:12px;color:#554893}
+.batchParts>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:5px}
+.batchParts b{white-space:nowrap;font-weight:500}
+#batchEmpty{text-align:center;padding:28px 12px;color:var(--faint)}
+#batchNote{color:var(--faint);padding-top:12px;margin-top:16px;border-top:1px solid var(--line);font-size:12px}
+#batchActions{justify-content:flex-end;margin-top:11px}
+#batchBack{margin-right:auto}
+#batchActions button{height:39px;padding-inline:17px}
+@media(max-width:760px){
+ #modal:has(#batchPane){padding:12px 14px;max-height:96dvh}
+ #modal:has(#batchPane) h3{font-size:17px}
+ .batchStats{gap:6px;margin:8px 0 12px}
+ .batchStats>div{padding:9px 10px}
+ .batchStats b{font-size:17px}
+ .batchBody{gap:10px;grid-template-columns:220px minmax(0,1fr)}
+ .batchSources{padding-right:10px}
+ .batchRow{gap:6px;padding:6px 8px}
+ .batchRow>span:first-child{gap:5px}
+ .batchDrawing{padding:8px;gap:6px}
+ .batchDrawing img{width:19%}
+ #batchPane #batchScope{width:120px}
+ #batchActions button{padding:0 11px}
+ .batchParts{padding:0 24px 8px 26px}
+}
+@media(max-width:650px){
+ .batchBody{display:flex;flex-direction:column;gap:12px}
+ .batchSources{border:0;padding:0}
+ .batchTitle,.batchToolbar{margin-bottom:7px}
+ .batchTitle{height:28px}
+ #batchFold{display:inline-flex;min-height:28px}
+ #batchPane .batchTitle strong{font-size:14px}
+ #batchDrawings{height:auto;max-height:142px;gap:6px;scroll-padding-top:0}
+ .batchDrawing{padding:7px;gap:9px}
+ .batchDrawing img{width:42px;height:45px}
+ .batchDrawingBody{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;align-items:center}
+ .batchDrawingBody>div{grid-area:1 / 2 / 3 / 3;flex-direction:column;margin:0;gap:2px}
+ .batchDrawingBody output{font-size:11px}
+ #batchPane .batchStepper input{font-size:16px}
+ .batchStepper button{width:32px}
+ #batchBasis,#batchHint{margin-top:5px}
+ #batchList{height:clamp(165px,calc(95dvh - 534px),380px)}
+ #batchPane:has(#batchDrawings[hidden]) #batchList{height:clamp(182px,calc(95dvh - 386px),520px)}
+ #batchNote{margin-top:9px;padding-top:8px}
+ #batchActions{position:sticky;bottom:-11px;background:white;padding:7px 0;margin-top:4px;z-index:2;gap:6px}
+ #batchActions button{font-size:12px;padding:0 9px;gap:4px}
+ #batchSearch{font-size:16px}
+ #batchSearch::placeholder{font-size:12px}
+}
+@media(max-width:470px){
+ #libBatch,#batchCopy{padding:0 9px;gap:4px;font-size:12px}
+ #batchBar{gap:10px;margin-top:10px;padding-top:10px}
+ #batchBar button{padding:0 8px}
+ #batchPane{font-size:12px}
+ .batchStats>div{padding:8px;border-radius:9px}
+ .batchStats b{font-size:15px}
+ #batchPane small,#batchBasis,#batchNote,.batchHead,.batchUnknown{font-size:11px}
+ .batchStats>div:nth-child(2) small{display:none}
+ .batchRow{gap:4px;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr)) 13px}
+ .batchRow i{width:17px;height:17px;border-radius:5px}
+ .batchRow svg{width:13px}
+ #batchPane #batchScope{padding:0 4px;width:105px}
+}
+@media(max-width:365px){
+ #libBatch svg,#batchBuy svg,#batchCopy svg{display:none}
+ #batchPane .batchStats>div{padding:7px 5px}
+ .batchStats b{font-size:13px}
+ #batchActions button{padding:0 6px}
+ .batchDrawing img{width:31px}
+ .batchRow{padding:6px 4px}
+ .batchRow i{width:14px;height:14px}
+}

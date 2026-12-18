@@ -1,0 +1,99 @@
+/* Local project library */
+header #library{color:#5645ce;background:#f2f0ff;padding:0 12px;flex:none}
+header #library:hover{background:#e6e2ff}
+#modal:has(#libraryPane){width:min(96vw,972px);max-width:96vw;max-height:92dvh;padding:20px 25px;scrollbar-width:thin}
+#modal[open]:has(#libraryPane){display:flex;flex-direction:column}
+#modal:has(#libraryPane) h3{font-size:20px;letter-spacing:.03em}
+#modal:has(#libraryPane) h3:after{content:"本机";font-size:11px;letter-spacing:0;vertical-align:middle;color:#6255bf;background:#f1efff;margin-left:10px;padding:3px 7px;border-radius:5px;font-weight:500}
+#libraryPane{font-size:13px;min-height:0;display:flex;flex-direction:column}
+#libraryPane>*{flex-shrink:0}
+.libTools,#libFilters,.libTitle,.libTags,.libProgress,.libButtons,.libSize{display:flex;align-items:center;gap:8px}
+.libTools{margin:14px 0 18px}
+.libTools label{position:relative;flex:1;margin-right:auto;max-width:375px;min-width:0}
+.libTools label svg{position:absolute;left:11px;top:10px;color:#82869b}
+#librarySearch{width:100%;height:38px;background:#f7f7fb;border:1px solid #eaebf3;border-radius:9px;min-width:0;padding:0 11px 0 36px}
+.libTools button{height:38px}
+#libFilters{border-bottom:1px solid var(--line);gap:20px;overflow:auto;scrollbar-width:none}
+#libFilters button{background:none;border:none;padding:0 2px 9px;color:#6b7085;border-radius:0;border-bottom:2px solid transparent}
+#libFilters [aria-pressed=true]{color:#5946d7;border-bottom-color:var(--purple);font-weight:600}
+#libraryCount,.libFoot{display:block;font-size:12px;color:#70758a;margin:13px 0}
+#libraryPane #libraryList{flex-shrink:1}
+#libraryList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;overflow:auto;scrollbar-width:thin;grid-auto-rows:max-content}
+.libCard{border:1px solid #e2e3ec;border-radius:14px;overflow:hidden;min-width:0;position:relative}
+.libCard:hover{border-color:#c3baf9}
+.libCover{height:155px;position:relative;background-color:#f5f5fc;background-image:radial-gradient(#e0e1ef .75px,transparent .8px);background-size:10px 10px}
+.libPreview{height:100%;width:100%;background:none;display:flex;align-items:center;justify-content:center;border:none;padding:13px;cursor:pointer;color:#b1b5c8}
+.libPreview:hover{background:#7563e60a}
+.libPreview img{image-rendering:pixelated;width:100%;height:100%;object-fit:contain;min-height:0}
+.libTags{position:absolute;top:10px;left:10px;gap:4px;pointer-events:none}
+.libTags span,.libTags button{font-size:11px;color:#5542c7;background:white;border-radius:6px;box-shadow:0 1px 4px #1f22600c;border:1px solid #e3dff9;padding:3px 7px;height:auto;line-height:16px}
+.libTags button{color:#935709;border-color:#edd6b5;pointer-events:auto}
+.libStar{position:absolute;top:9px;right:9px;width:30px;height:30px;padding:0;background:#fffe;color:#75788b;border-color:#e5e6ed}
+.libStar[aria-pressed=true]{color:#ca8106;background:#fffbec;border-color:#ffe6ab}
+.libStar[aria-pressed=true] svg{fill:#ffc047}
+.libBody{padding:13px 15px 14px}
+.libTitle,.libProgress{justify-content:space-between}
+.libTitle strong{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libTitle time{color:#717688;font-size:11px;white-space:nowrap}
+.libMeta{color:#6e7287;font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:3px}
+.libProgress{font-size:12px;margin:13px 0 6px;color:#55596d;font-variant-numeric:tabular-nums}
+.libProgress span:first-child{color:#5d4bcf;font-weight:500}
+.libTrack{height:5px;background:#eeedf6;border-radius:6px;overflow:hidden}
+.libTrack i{display:block;background:var(--purple);height:100%;border-radius:inherit}
+.libButtons{position:relative;margin-top:15px}
+.libButtons>button{flex:1;padding:0 9px;height:34px}
+.libButtons>button.plain{flex:0 0 30px;padding:0;letter-spacing:1px;color:#65687b}
+.libMenu{position:absolute;right:0;bottom:38px;display:flex;flex-direction:column;background:white;border-radius:10px;border:1px solid var(--line);padding:4px;box-shadow:0 4px 18px #3231671e}
+.libMenu button{border:0;justify-content:flex-start;padding:0 12px;gap:10px}
+.libMenu [data-action=remove],#libError,#modal .libError{color:#b52c3a}
+#modal button.libDelete{background:#b52c3a;border-color:#b52c3a;color:white}
+.libSize{gap:12px;flex-wrap:wrap;margin:8px 0 12px}
+.libSize input[type=number]{padding:0 4px;width:66px;height:35px}
+.libFoot{margin:18px 0 0}
+.libEmpty{grid-column:1/-1;display:grid;place-items:center;padding:50px 0;gap:10px;color:#787e93}
+@media(min-width:556px){
+  #modal:has(#libraryPane.compact){width:min(96vw,692px)}
+  #libraryPane.compact #libraryList{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #libraryPane.single .libCard{grid-column:1/-1;display:grid;grid-template-columns:43% minmax(0,1fr)}
+  #libraryPane.single .libCover{height:100%;min-height:198px}
+  #libraryPane.single .libPreview{position:absolute;inset:0;padding:22px}
+  #libraryPane.single .libBody{display:flex;flex-direction:column;justify-content:center;padding:18px 22px}
+  #libraryPane.single .libButtons{margin-top:23px}
+}
+@media(max-width:930px){
+  header #library span{display:none}
+  header #library{padding:0 9px}
+  #libraryList{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #modal:has(#libraryPane){padding:12px 14px;max-height:96dvh}
+  #libFilters{gap:13px}
+  .libTools{margin:8px 0 14px;gap:5px}
+  .libTools button{padding:0 9px;gap:4px}
+  #libraryList{gap:10px}
+  .libBody{padding:11px}
+  .libCover{height:132px}
+}
+@media(max-width:555px){
+  #libraryList{grid-template-columns:1fr}
+  #modal:has(#libraryPane) h3{font-size:17px}
+  #libFilters{gap:0;justify-content:space-between}
+  #libFilters button{font-size:12px}
+  #librarySearch{font-size:12px;padding-right:4px;padding-left:29px}
+  .libTools label svg{left:8px}
+  .libCover{height:118px}
+  .libBody{padding:10px 13px 11px}
+  .libButtons{margin-top:10px}
+  .libProgress{margin-top:8px}
+}
+@media(max-width:380px){
+  #libFilters button{font-size:11px}
+  .libTools button svg{display:none}
+  header #library{padding:0 6px}
+  #docName{max-width:20vw}
+}
+@media(max-height:510px){
+  .libFoot{display:none}
+  #libraryCount{margin:5px 0}
+  #modal[open]:has(#libraryPane){display:block}
+}
